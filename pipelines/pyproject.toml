@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulse-pipelines"
+version = "1.0.0"
+description = "Modular mobile event & marketing ETL pipelines, DuckDB ELT runner, and quality checks for Pulse Mobile Data Platform."
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7.0",
+  "duckdb>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

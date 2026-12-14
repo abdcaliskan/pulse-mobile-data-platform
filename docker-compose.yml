@@ -1,0 +1,22 @@
+services:
+  event-router:
+    build:
+      context: ./services/event-router
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+
+  pipeline-runner:
+    image: python:3.12-slim
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    command: >
+      sh -c "pip install --no-cache-dir -e ./pipelines &&
+             python -m pulse_pipelines run
+             --start-date 2026-12-01
+             --end-date 2026-12-14
+             --users 10000
+             --db-path /workspace/data/pulse.duckdb
+             --report-path /workspace/docs/latest_kpi_report.md"

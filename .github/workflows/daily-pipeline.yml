@@ -1,0 +1,31 @@
+name: Daily Growth ELT Pipeline
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  run-daily-elt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e "./pipelines[dev]"
+      - name: Run 7-day idempotent ELT & quality reconciliation
+        run: |
+          END_DATE=$(date -u +%Y-%m-%d)
+          START_DATE=$(date -u -d "6 days ago" +%Y-%m-%d)
+          python -m pulse_pipelines run \
+            --start-date "$START_DATE" \
+            --end-date "$END_DATE" \
+            --users 5000 \
+            --db-path data/pulse.duckdb \
+            --report-path reports/daily_kpi_report.md
+      - name: Upload Daily KPI Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-kpi-report
+          path: reports/daily_kpi_report.md

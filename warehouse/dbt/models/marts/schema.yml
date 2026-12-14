@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fct_app_events
+    description: "Partitioned & clustered incremental mobile event fact table with session sequence."
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: app_id
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['photo_pulse', 'lingua_ai', 'fit_mind']
+      - name: event_date
+        tests:
+          - not_null
+
+  - name: fct_cohort_retention
+    description: "D1, D7, D14, D30 cohort retention metrics by app and attributed acquisition channel."
+    columns:
+      - name: app_id
+        tests:
+          - not_null
+      - name: cohort_date
+        tests:
+          - not_null
+      - name: cohort_size
+        tests:
+          - not_null
+
+  - name: fct_trial_conversion_funnel
+    description: "Install -> Onboarding -> Paywall -> Trial -> Paid conversion funnel."
+    columns:
+      - name: app_id
+        tests:
+          - not_null
+      - name: cohort_date
+        tests:
+          - not_null
+
+  - name: fct_growth_unit_economics
+    description: "Daily growth unit economics reconciling marketing ad spend against net IAP revenue."
+    columns:
+      - name: metric_date
+        tests:
+          - not_null
+      - name: app_id
+        tests:
+          - not_null
+      - name: attributed_channel
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['meta_ads', 'tiktok_ads', 'google_ads', 'organic']

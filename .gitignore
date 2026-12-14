@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/*.duckdb
+data/*.duckdb.wal
+reports/
+.env
+*.log
+target/
+dbt_packages/
+*.egg-info/

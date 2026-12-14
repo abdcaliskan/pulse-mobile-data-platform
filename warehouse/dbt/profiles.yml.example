@@ -1,0 +1,13 @@
+pulse_bigquery:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', 'your-gcp-sandbox-project') }}"
+      dataset: pulse_analytics_dev
+      threads: 4
+      timeout_seconds: 300
+      location: EU
+      priority: interactive
+      maximum_bytes_billed: 5000000000 # 5 GB safety cap per query
