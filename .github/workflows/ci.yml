@@ -31,5 +31,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e "./pipelines[dev]"
-      - run: pytest pipelines/tests scripts/tests -v
+      - run: PYTHONPATH=. python -m pytest pipelines/tests scripts/tests -v
       - run: python scripts/bq_cost_guard.py warehouse/dbt/models
